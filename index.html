@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurelisio Neto - Filmmaker, Fotógrafo e Designer</title>
+    
+    <!-- ================= FONTES E ÍCONES ================= -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        /* ================= VARIÁVEIS E RESET ================= */
+        :root {
+            --primaria: #e5e5e5; /* Cinza Platina / Quase branco */
+            --secundaria: #525252; /* Cinza escuro */
+            --fundo-escuro: #141414; /* Preto suave (não 100% preto) */
+            --claro: #f5f5f5;
+            --vidro: rgba(255, 255, 255, 0.03);
+            --borda-vidro: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--fundo-escuro);
+            color: var(--claro);
+            overflow-x: hidden;
+        }
+
+        /* ================= PARTÍCULAS (FUNDO) ================= */
+        .particulas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.15;
+            background-image: radial-gradient(var(--primaria) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* ================= MENU DE NAVEGAÇÃO ================= */
+        .navegacao {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(20, 20, 20, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            z-index: 100;
+            border-bottom: 1px solid var(--borda-vidro);
+        }
+
+        .menu {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .menu-link {
+            color: var(--claro);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .menu-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 2px;
+            width: 0;
+            background-color: var(--primaria);
+            transition: width 0.3s ease;
+        }
+
+        .menu-link:hover::after {
+            width: 100%;
+        }
+
+        /* ================= CABEÇALHO (INÍCIO) ================= */
+        .cabecalho {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: row; /* Layout lado a lado */
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem;
+            padding-top: 6rem;
+            max-width: 1100px;
+            margin: 0 auto;
+            gap: 2rem;
+        }
+
+        .cabecalho-texto {
+            text-align: left;
+            flex: 1;
+        }
+
+        .cabecalho h1 {
+            font-size: 4rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, var(--primaria), var(--secundaria));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .cabecalho-subtitulo {
+            font-size: 1.5rem;
+            color: #a3a3a3;
+            margin-bottom: 2rem;
+        }
+
+        .foto-perfil {
+            width: 400px;
+            height: auto;
+            object-fit: cover;
+            /* Máscara de gradiente para a imagem "sumir" suavemente no fundo */
+            -webkit-mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
+            mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
+            flex-shrink: 0;
+        }
+
+        /* ================= REDES SOCIAIS ================= */
+        .redes-sociais {
+            display: flex;
+            justify-content: flex-start;
+            gap: 1.5rem;
+        }
+
+        .icone-rede {
+            color: var(--claro);
+            font-size: 2.2rem;
+            transition: color 0.3s ease, transform 0.3s ease, text-shadow 0.3s ease;
+            text-decoration: none;
+        }
+
+        .icone-rede:hover {
+            color: var(--primaria);
+            transform: translateY(-5px);
+            text-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+        }
+
+        /* ================= SOBRE MIM ================= */
+        .secao {
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .titulo-secao {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--claro);
+        }
+
+        .sobre-caixa {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--vidro);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            border-radius: 16px;
+            border: 1px solid var(--borda-vidro);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .sobre-paragrafo {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #d4d4d4;
+        }
+
+        /* ================= PROJETOS ================= */
+        .projetos-caixa {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .projetos-card {
+            background: var(--vidro);
+            backdrop-filter: blur(5px);
+            border: 1px solid var(--borda-vidro);
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: left;
+        }
+
+        .projetos-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(255, 255, 255, 0.05);
+        }
+
+        .imagem-wrapper {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .projetos-imagem {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .projetos-card:hover .projetos-imagem {
+            transform: scale(1.1);
+        }
+
+        .caixa-textos-projeto {
+            padding: 1.5rem;
+        }
+
+        .info-projetos {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--primaria);
+        }
+
+        .paragrafo-projetos {
+            color: #a3a3a3;
+            line-height: 1.5;
+        }
+
+        /* ================= FORMULÁRIO DE CONTACTO ================= */
+        .formulario-contato {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--vidro);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            border-radius: 16px;
+            border: 1px solid var(--borda-vidro);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .grupo-form {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .campo-form {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--borda-vidro);
+            border-radius: 8px;
+            color: var(--claro);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .campo-form:focus {
+            border-color: var(--primaria);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.15);
+        }
+
+        .botao-form {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(to right, var(--primaria), var(--secundaria));
+            color: var(--fundo-escuro);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .botao-form:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.15);
+        }
+
+        /* ================= CHATBOT GEMINI (NOVO) ================= */
+        .chatbot-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        .chat-toggle-btn {
+            background: linear-gradient(to right, var(--primaria), var(--secundaria));
+            color: var(--fundo-escuro);
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .chat-toggle-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .chat-window {
+            display: none; /* Escondido por padrão */
+            flex-direction: column;
+            width: 350px;
+            height: 450px;
+            background: rgba(20, 20, 20, 0.95);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--borda-vidro);
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.8);
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            overflow: hidden;
+        }
+
+        .chat-window.ativo {
+            display: flex;
+            animation: subir 0.3s ease;
+        }
+
+        @keyframes subir {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chat-header {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--borda-vidro);
+            font-weight: 600;
+        }
+
+        .chat-close {
+            background: none;
+            border: none;
+            color: var(--claro);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .msg-balao {
+            max-width: 80%;
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .msg-bot {
+            background: var(--vidro);
+            color: var(--claro);
+            align-self: flex-start;
+            border-bottom-left-radius: 0;
+        }
+
+        .msg-user {
+            background: var(--secundaria);
+            color: var(--fundo-escuro);
+            align-self: flex-end;
+            border-bottom-right-radius: 0;
+            font-weight: 500;
+        }
+
+        .chat-input-area {
+            display: flex;
+            padding: 1rem;
+            border-top: 1px solid var(--borda-vidro);
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .chat-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--claro);
+            outline: none;
+            font-size: 0.95rem;
+        }
+
+        .chat-send-btn {
+            background: none;
+            border: none;
+            color: var(--primaria);
+            font-size: 1.5rem;
+            cursor: pointer;
+            margin-left: 0.5rem;
+            transition: transform 0.2s;
+        }
+
+        .chat-send-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .digitando {
+            font-size: 0.8rem;
+            color: #a3a3a3;
+            font-style: italic;
+            align-self: flex-start;
+            display: none;
+        }
+
+        /* ================= RESPONSIVIDADE ================= */
+        @media (max-width: 850px) {
+            .cabecalho {
+                flex-direction: column-reverse;
+                text-align: center;
+                justify-content: center;
+                padding-top: 8rem;
+            }
+            .cabecalho-texto {
+                text-align: center;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            .redes-sociais {
+                justify-content: center;
+            }
+            .cabecalho h1 {
+                font-size: 3rem;
+            }
+            .foto-perfil {
+                width: 300px;
+            }
+            .menu {
+                gap: 1.5rem;
+                font-size: 0.9rem;
+            }
+            .chat-window {
+                width: 300px;
+                right: -10px;
+            }
+        }
+
+        /* ================= RODAPÉ ================= */
+        .rodape {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid var(--borda-vidro);
+            color: #737373;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="particulas"></div>
+
+    <nav class="navegacao">
+        <ul class="menu">
+            <li><a href="#inicio" class="menu-link">Início</a></li>
+            <li><a href="#sobre" class="menu-link">Sobre</a></li>
+            <li><a href="#projetos" class="menu-link">Trabalhos</a></li>
+            <li><a href="#contatos" class="menu-link">Orçamentos</a></li>
+        </ul>
+    </nav>
+
+    <main id="inicio" class="cabecalho">
+        <div class="cabecalho-texto">
+            <h1>Aurelisio Neto</h1>
+            <p class="cabecalho-subtitulo">Filmmaker, Fotógrafo e Designer</p>
+            
+            <div class="redes-sociais">
+                <a href="https://behance.net" target="_blank" class="icone-rede" title="Behance"><i class="ph ph-behance-logo"></i></a>
+                <a href="https://youtube.com" target="_blank" class="icone-rede" title="YouTube"><i class="ph ph-youtube-logo"></i></a>
+                <a href="https://instagram.com" target="_blank" class="icone-rede" title="Instagram"><i class="ph ph-instagram-logo"></i></a>
+            </div>
+        </div>
+
+        <img src="PHOTO.png" alt="Foto de Perfil com Câmera" class="foto-perfil">
+    </main>
+
+    <section id="sobre" class="secao">
+        <h2 class="titulo-secao">Sobre mim</h2>
+        <div class="sobre-caixa">
+            <p class="sobre-paragrafo">
+                Acredito que cada história merece ser contada com alma, verdade e excelência. Mais do que dominar a técnica, o meu trabalho como Filmmaker, Fotógrafo e Designer é materializar a sua visão com o máximo de cuidado e profissionalismo. Tendo moldado a minha trajetória nos bastidores exigentes do setor público e nas intensas campanhas de marketing político, aprendi a captar a essência de cada momento com precisão e segurança.<br><br>
+                Quando me confia o seu projeto, tenha a certeza de que ele será tratado como único. Uno a sensibilidade da arte à estratégia da publicidade para garantir que a sua mensagem não seja apenas vista, mas sentida. O meu compromisso é entregar não só um resultado com qualidade de cinema, mas também a tranquilidade de saber que a sua história está nas mãos certas.
+            </p>
+        </div>
+    </section>
+
+    <section id="projetos" class="secao">
+        <h2 class="titulo-secao">O Meu Trabalho</h2>
+        <div class="projetos-caixa">
+            <!-- Projeto 1 -->
+            <a href="SEU_LINK_AQUI" target="_blank" class="link-projeto">
+                <div class="projetos-card">
+                    <div class="imagem-wrapper">
+                        <img src="https://images.unsplash.com/photo-1601506521937-0121a7fc2a6b?auto=format&fit=crop&w=600&q=80" alt="Audiovisual e Filmmaking" class="projetos-imagem">
+                    </div>
+                    <div class="caixa-textos-projeto">
+                        <h3 class="info-projetos">Filmmaking & Audiovisual</h3>
+                        <p class="paragrafo-projetos">Produção de vídeos com qualidade de cinema, dinamismo e visão estratégica para projetos institucionais.</p>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Projeto 2 -->
+            <a href="SEU_LINK_AQUI" target="_blank" class="link-projeto">
+                <div class="projetos-card">
+                    <div class="imagem-wrapper">
+                        <img src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=600&q=80" alt="Fotografia Institucional" class="projetos-imagem">
+                    </div>
+                    <div class="caixa-textos-projeto">
+                        <h3 class="info-projetos">Fotografia Institucional</h3>
+                        <p class="paragrafo-projetos">Cobertura fotográfica de agendas governamentais, eventos do setor público e comunicação oficial.</p>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Projeto 3 -->
+            <a href="SEU_LINK_AQUI" target="_blank" class="link-projeto">
+                <div class="projetos-card">
+                    <div class="imagem-wrapper">
+                        <img src="https://images.unsplash.com/photo-1555848962-6e79363ec58f?auto=format&fit=crop&w=600&q=80" alt="Marketing Político" class="projetos-imagem">
+                    </div>
+                    <div class="caixa-textos-projeto">
+                        <h3 class="info-projetos">Marketing Político</h3>
+                        <p class="paragrafo-projetos">Criação de materiais visuais, foto e vídeo para intensas campanhas de marketing político e eleitoral.</p>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Projeto 4 -->
+            <a href="SEU_LINK_AQUI" target="_blank" class="link-projeto">
+                <div class="projetos-card">
+                    <div class="imagem-wrapper">
+                        <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=600&q=80" alt="Design e Identidade Visual" class="projetos-imagem">
+                    </div>
+                    <div class="caixa-textos-projeto">
+                        <h3 class="info-projetos">Design & Identidade Visual</h3>
+                        <p class="paragrafo-projetos">Desenvolvimento de projetos visuais e peças gráficas alinhadas com os objetivos da Publicidade e Propaganda.</p>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Projeto 5 -->
+            <a href="SEU_LINK_AQUI" target="_blank" class="link-projeto">
+                <div class="projetos-card">
+                    <div class="imagem-wrapper">
+                        <img src="https://images.unsplash.com/photo-1533750516457-a7f992034fec?auto=format&fit=crop&w=600&q=80" alt="Publicidade e Campanhas" class="projetos-imagem">
+                    </div>
+                    <div class="caixa-textos-projeto">
+                        <h3 class="info-projetos">Publicidade & Campanhas</h3>
+                        <p class="paragrafo-projetos">Conteúdos estratégicos que fortalecem a comunicação de campanhas e dão visibilidade a marcas e projetos.</p>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Projeto 6 -->
+            <a href="SEU_LINK_AQUI" target="_blank" class="link-projeto">
+                <div class="projetos-card">
+                    <div class="imagem-wrapper">
+                        <img src="https://images.unsplash.com/photo-1471341971476-ae15ff5dd4ea?auto=format&fit=crop&w=600&q=80" alt="Cobertura de Eventos" class="projetos-imagem">
+                    </div>
+                    <div class="caixa-textos-projeto">
+                        <h3 class="info-projetos">Cobertura de Eventos</h3>
+                        <p class="paragrafo-projetos">Registros ágeis e dinâmicos, captando a essência e contando histórias reais de cada momento.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section id="contatos" class="secao">
+        <h2 class="titulo-secao">Solicitar Orçamento</h2>
+        
+        <form class="formulario-contato" onsubmit="enviarWhats(event)">
+            <div class="grupo-form">
+                <input type="text" id="nome" class="campo-form" placeholder="O Seu Nome" required>
+            </div>
+            <div class="grupo-form">
+                <textarea id="mensagem" class="campo-form" rows="5" placeholder="Olá! Gostaria de saber mais sobre..." required></textarea>
+            </div>
+            <button type="submit" class="botao-form">
+                <i class="ph ph-whatsapp-logo"></i> Chamar no WhatsApp
+            </button>
+        </form>
+    </section>
+
+    <footer class="rodape">
+        <p>&copy; 2026 Aurelisio Neto. Filmmaker, Fotógrafo e Designer.</p>
+    </footer>
+
+    <!-- ================= CHATBOT HTML ================= -->
+    <div class="chatbot-container">
+        <button class="chat-toggle-btn" id="chatToggle" title="Falar com o Assistente Virtual">
+            <i class="ph ph-chat-teardrop-dots"></i>
+        </button>
+
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <span>Assistente do Aurelisio</span>
+                <button class="chat-close" id="chatClose"><i class="ph ph-x"></i></button>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <div class="msg-balao msg-bot">Olá! Sou o assistente virtual do Aurelisio Neto. Quer saber mais sobre os serviços de fotografia, vídeo ou design?</div>
+                <div class="digitando" id="indicadorDigitando">A pensar...</div>
+            </div>
+
+            <form class="chat-input-area" id="chatForm">
+                <input type="text" class="chat-input" id="chatInput" placeholder="Escreva a sua pergunta..." autocomplete="off" required>
+                <button type="submit" class="chat-send-btn"><i class="ph ph-paper-plane-right"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function enviarWhats(event) {
+            event.preventDefault();
+
+            const nome = document.getElementById('nome').value;
+            const mensagem = document.getElementById('mensagem').value;
+            const telefone = "5599991050540"; 
+            const textoFormatado = `Olá, Aurelisio! O meu nome é ${nome} e encontrei o seu portfólio.\n\n${mensagem}`;
+            const url = `https://wa.me/${telefone}?text=${encodeURIComponent(textoFormatado)}`;
+
+            window.open(url, '_blank');
+        }
+
+        /* ================= LOGIC DO CHATBOT GEMINI ================= */
+        const chatToggle = document.getElementById('chatToggle');
+        const chatClose = document.getElementById('chatClose');
+        const chatWindow = document.getElementById('chatWindow');
+        const chatForm = document.getElementById('chatForm');
+        const chatInput = document.getElementById('chatInput');
+        const chatMessages = document.getElementById('chatMessages');
+        const indicadorDigitando = document.getElementById('indicadorDigitando');
+
+        // Abrir e fechar o chat
+        chatToggle.addEventListener('click', () => chatWindow.classList.toggle('ativo'));
+        chatClose.addEventListener('click', () => chatWindow.classList.remove('ativo'));
+
+        // Função para adicionar mensagem no ecrã
+        function adicionarMensagem(texto, remetente) {
+            const div = document.createElement('div');
+            div.classList.add('msg-balao', remetente === 'user' ? 'msg-user' : 'msg-bot');
+            div.textContent = texto;
+            // Insere antes do indicador de "A pensar..."
+            chatMessages.insertBefore(div, indicadorDigitando);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Configurações da API do Gemini
+        const apiKey = ""; // A chave é injetada automaticamente pelo ambiente
+        const modeloUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+        // AQUI ESTÁ O "TREINO" DA SUA IA (System Prompt)
+        // Edite este texto para mudar a forma como o assistente responde!
+        const instrucaoSistema = `
+            Você é o assistente virtual do site do Aurelisio Neto.
+            O Aurelisio é um Filmmaker, Fotógrafo e Designer experiente.
+            Ele mora e trabalha em Itinga do Maranhão - MA, Brasil.
+            Ele tem experiência no setor público (Secretarias de Comunicação), marketing político e campanhas.
+            Ele faz vídeos institucionais, fotografia de casamento, produtos, retratos corporativos e design gráfico.
+            O seu objetivo é atender bem quem visita o site, tirar dúvidas básicas e convencer o cliente a pedir um orçamento oficial no WhatsApp.
+            Se perguntarem por preços, diga que cada projeto é único e que o cliente deve chamar no WhatsApp para um orçamento à medida.
+            Responda SEMPRE de forma curta, simpática, em português do Brasil e com no máximo 2 ou 3 frases curtas. Não crie respostas longas.
+        `;
+
+        // Função com retentativas (backoff exponencial) para caso a internet falhe
+        async function fetchComRetentativas(url, opcoes, tentativas = 5) {
+            const esperas = [1000, 2000, 4000, 8000, 16000];
+            for (let i = 0; i < tentativas; i++) {
+                try {
+                    const resposta = await fetch(url, opcoes);
+                    if (!resposta.ok) throw new Error('Erro na API');
+                    return await resposta.json();
+                } catch (erro) {
+                    if (i === tentativas - 1) throw erro;
+                    await new Promise(res => setTimeout(res, esperas[i]));
+                }
+            }
+        }
+
+        // Evento de envio do formulário do chat
+        chatForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const pergunta = chatInput.value.trim();
+            if (!pergunta) return;
+
+            // Mostrar pergunta do utilizador
+            adicionarMensagem(pergunta, 'user');
+            chatInput.value = '';
+            
+            // Mostrar estado de carregamento
+            indicadorDigitando.style.display = 'block';
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // Montar o pacote de dados para o Gemini
+            const payload = {
+                contents: [{ parts: [{ text: pergunta }] }],
+                systemInstruction: { parts: [{ text: instrucaoSistema }] }
+            };
+
+            try {
+                // Chamar a API do Gemini
+                const resultado = await fetchComRetentativas(modeloUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                // Extrair e mostrar a resposta
+                const respostaTexto = resultado.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (respostaTexto) {
+                    adicionarMensagem(respostaTexto, 'bot');
+                } else {
+                    adicionarMensagem("Desculpe, tive um pequeno lapso. Pode repetir?", 'bot');
+                }
+            } catch (erro) {
+                adicionarMensagem("Ups! Estou com problemas de ligação. Por favor, tente enviar-nos um WhatsApp!", 'bot');
+            } finally {
+                // Esconder carregamento
+                indicadorDigitando.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
